@@ -1,0 +1,253 @@
+{
+  "title": "Headphone line | L01",
+  "uid": "headset-line",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Drive temperature",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "factory"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"headset\" and contains(value: r._field, set: [\"temperature\"]))",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "factory"
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 2,
+      "title": "Machine state",
+      "type": "state-timeline",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "factory"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"headset\" and contains(value: r._field, set: [\"state\"]))",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "factory"
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "Productive": {
+                  "text": "Productive",
+                  "color": "green",
+                  "index": 0
+                },
+                "Standby": {
+                  "text": "Standby",
+                  "color": "yellow",
+                  "index": 1
+                },
+                "Unscheduled Downtime": {
+                  "text": "Unscheduled Downtime",
+                  "color": "red",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 3,
+      "title": "Packed this batch",
+      "type": "stat",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "factory"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"headset\" and contains(value: r._field, set: [\"finished\"])) |> last()",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "factory"
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Production and rejects",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "factory"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"headset\" and contains(value: r._field, set: [\"components\", \"rejected\", \"assembled\", \"scrap\", \"finished\"]))",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "factory"
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 5,
+      "title": "OEE and factors",
+      "type": "gauge",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "factory"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"headset\" and contains(value: r._field, set: [\"availability\", \"performance\", \"quality\", \"oee\"])) |> last()",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "factory"
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Seconds by state",
+      "type": "piechart",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "factory"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"headset\" and contains(value: r._field, set: [\"state\"])) |> group(columns: [\"_value\"]) |> rename(columns: {_value: \"state\"}) |> count(column: \"_time\") |> rename(columns: {_time: \"_value\"})",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "factory"
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "displayName": "${__field.labels.state}"
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    }
+  ]
+}

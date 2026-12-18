@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 280" role="img" aria-label="Wireless headphones with component callouts">
+<defs>
+<linearGradient id="metal"><stop stop-color="#182e2d"/><stop offset=".45" stop-color="#42665d"/><stop offset="1" stop-color="#102521"/></linearGradient>
+<g id="ear" stroke="#90e5ca" stroke-width="1.7">
+<rect x="14" y="-42" width="32" height="90" rx="15" fill="#192d29"/>
+<path d="M22-39V45M29-40V45" opacity=".5" stroke-dasharray="2 4"/>
+<rect x="-20" y="-48" width="39" height="99" rx="18" fill="url(#metal)"/>
+<rect x="-33" y="-34" width="23" height="71" rx="11" fill="#081815"/>
+<ellipse cx="-23" cy="0" rx="6" ry="19" fill="#26483e"/>
+<path d="M-21-9V9M-25-6V6" stroke="#ff9769"/>
+<path d="M-15-58v27q0 10 11 12" fill="none" stroke-width="4"/>
+<circle cx="-4" cy="-19" r="5" fill="#132824"/>
+</g></defs>
+<g fill="none" stroke="#95e5cd" stroke-width="2">
+<path d="M55 139V117A109 99 0 0 1 273 117V139L259 139V119A95 86 0 0 0 69 119V139Z" fill="url(#metal)"/>
+<path d="M84 74Q164 -4 244 74L233 84Q164 23 95 84Z" fill="#1e3d35"/>
+<path d="M62 112V152M266 112V152" stroke-width="6"/>
+<path d="M53 119h18M257 119h18" stroke="#ff925f" stroke-width="5"/>
+</g>
+<use href="#ear" transform="translate(88 198) rotate(-12)"/>
+<use href="#ear" transform="translate(240 198) scale(-1 1) rotate(-12)"/>
+<g stroke="#ff945e" fill="none" stroke-width="1.2"><path d="M211 30H305M198 178l90-84h17M219 213l76-53h10M263 204l25 24h17"/>
+<g fill="#ff945e"><circle cx="211" cy="30" r="3"/><circle cx="198" cy="178" r="3"/><circle cx="219" cy="213" r="3"/><circle cx="263" cy="204" r="3"/></g></g>
+<g font-family="monospace" font-size="13" fill="#e1fff6"><text x="311" y="34">01 Headband</text><text x="311" y="98">02 Earcups</text><text x="311" y="164">03 Drivers</text><text x="311" y="232">04 BT board</text></g>
+</svg>

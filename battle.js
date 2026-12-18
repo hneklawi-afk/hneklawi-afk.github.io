@@ -1,5 +1,5 @@
 const el=id=>document.getElementById(id);
-const c=el('arena').getContext('2d'), mode=el('mode'), button=el('start');
+const c=el('arena').getContext('2d'), mode={selectedIndex:Number(document.body.dataset.version)}, button=el('start');
 const keys=new Set(), colors=['#ffdc45','#ff626a'], names=['Yellow','Red'];
 let ships, state='loading', last=0, elapsed=0;
 const sprites=names.map(name=>{
@@ -91,5 +91,5 @@ function frame(now){
 Promise.all(sprites.map(img=>img.decode())).then(()=>{
   reset();button.disabled=false;button.onclick=toggle;
   el('arena').onclick=()=>{if(state!=='playing')toggle()};
-  mode.onchange=reset;requestAnimationFrame(frame);
+  requestAnimationFrame(frame);
 }).catch(()=>el('status').textContent='Ship images unavailable. Reload to try again.');

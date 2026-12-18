@@ -1,0 +1,8 @@
+<section id="line"><small>01 / FINAL PROJECT</small><h2>Headphone production line</h2><p>Assemble wireless headphones from four feeds. Check the event log to see which units fail pairing, audio or microphone inspection.</p>
+<div class="console"><div class="row"><strong id="mode">Loading controls…</strong><b id="state"></b><span id="temp"></span></div>
+<div class="row controls"><button data-c="start">▶ Start</button><button data-c="stop">■ Stop</button><button data-c="fault">Simulate fault</button><button data-c="clear">Clear fault</button><label>Target <input id="target" type="number" min="1" max="10000" value="40"></label><button data-c="reset">Reset &amp; apply</button></div>
+<details><summary>Batch settings · apply with Reset</summary><div id="settings" class="row"><label>Seed <input type="number" id="seed" value="7"></label></div>Reset erases the current trace. Export it first if needed.</details>
+<div id="alarm" role="alert"></div><div class="row"><strong id="count"></strong><progress id="progress" max="40" value="0"></progress></div>
+<div class="plant"><div id="feeds"></div><div class="station">Assembly<br><b id="assembled"></b></div><div class="station">Audio QC<br><b id="scrap"></b></div><div class="station">Packaging<br><b id="packed"></b></div></div>
+<div id="stats"></div><div class="row"><strong>Event log</strong><span id="telemetry"></span><a id="trace" href="/trace" download="trace.json">Export batch trace</a></div><pre id="log"></pre></div>
+<p>Each lane makes at most one part per second. QC removes defects before the five-place buffers. Assembly consumes one of each kind. Final inspection screens for Bluetooth pairing failure, channel imbalance or a silent microphone. Only accepted headsets count toward the target.</p></section>
