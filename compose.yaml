@@ -1,7 +1,7 @@
 {
   "services": {
     "influxdb": {
-      "image": "influxdb:2.7",
+      "image": "influxdb:2.10.3",
       "ports": [
         "127.0.0.1:8086:8086"
       ],
@@ -35,9 +35,10 @@
       ],
       "volumes": [
         "graf:/var/lib/grafana",
-        "./monitoring/datasources:/etc/grafana/provisioning/datasources:ro",
-        "./monitoring/dashboards:/etc/grafana/provisioning/dashboards:ro",
-        "./monitoring/headset.json:/opt/headset/headset.json:ro"
+        "./monitoring/datasources/influx.yaml:/etc/grafana/provisioning/datasources/influx.yaml:ro",
+        "./monitoring/dashboards/provider.yaml:/etc/grafana/provisioning/dashboards/provider.yaml:ro",
+        "./monitoring/headset.json:/opt/headset/headset.json:ro",
+        "./monitoring/practice.json:/opt/headset/practice.json:ro"
       ],
       "environment": {
         "GF_SECURITY_ADMIN_PASSWORD": "${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD in .env}",

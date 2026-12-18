@@ -1,0 +1,358 @@
+
+=== Starting production: target = 5 pens ===
+
+[Make barrel       ] produced barrel#1 -> OK
+[QC barrel         ] pass   barrel#1
+[Make tip          ] produced tip#1 -> DEFECTIVE
+[QC tip            ] REJECT tip#1
+[Make tip          ] produced tip#2 -> OK
+[QC tip            ] pass   tip#2
+[Make cartridge    ] produced cartridge#1 -> OK
+[QC cartridge      ] pass   cartridge#1
+[Make cap          ] produced cap#1 -> OK
+[QC cap            ] pass   cap#1
+[Assembly          ] assembled Pen#1 -> OK
+[Final QC          ] pass   Pen#1
+[Packaging         ] packaged Pen#1
+[Make barrel       ] produced barrel#2 -> OK
+[QC barrel         ] pass   barrel#2
+[Make tip          ] produced tip#3 -> OK
+[QC tip            ] pass   tip#3
+[Make cartridge    ] produced cartridge#2 -> OK
+[QC cartridge      ] pass   cartridge#2
+[Make cap          ] produced cap#2 -> DEFECTIVE
+[QC cap            ] REJECT cap#2
+[Make cap          ] produced cap#3 -> OK
+[QC cap            ] pass   cap#3
+[Assembly          ] assembled Pen#2 -> OK
+[Final QC          ] pass   Pen#2
+[Packaging         ] packaged Pen#2
+[Make barrel       ] produced barrel#3 -> DEFECTIVE
+[QC barrel         ] REJECT barrel#3
+[Make barrel       ] produced barrel#4 -> OK
+[QC barrel         ] pass   barrel#4
+[Make tip          ] produced tip#4 -> OK
+[QC tip            ] pass   tip#4
+[Make cartridge    ] produced cartridge#3 -> OK
+[QC cartridge      ] pass   cartridge#3
+[Make cap          ] produced cap#4 -> OK
+[QC cap            ] pass   cap#4
+[Assembly          ] assembled Pen#3 -> OK
+[Final QC          ] pass   Pen#3
+[Packaging         ] packaged Pen#3
+[Make barrel       ] produced barrel#5 -> OK
+[QC barrel         ] pass   barrel#5
+[Make tip          ] produced tip#5 -> DEFECTIVE
+[QC tip            ] REJECT tip#5
+[Make tip          ] produced tip#6 -> OK
+[QC tip            ] pass   tip#6
+[Make cartridge    ] produced cartridge#4 -> OK
+[QC cartridge      ] pass   cartridge#4
+[Make cap          ] produced cap#5 -> OK
+[QC cap            ] pass   cap#5
+[Assembly          ] assembled Pen#4 -> OK
+[Final QC          ] pass   Pen#4
+[Packaging         ] packaged Pen#4
+[Make barrel       ] produced barrel#6 -> OK
+[QC barrel         ] pass   barrel#6
+[Make tip          ] produced tip#7 -> OK
+[QC tip            ] pass   tip#7
+[Make cartridge    ] produced cartridge#5 -> OK
+[QC cartridge      ] pass   cartridge#5
+[Make cap          ] produced cap#6 -> OK
+[QC cap            ] pass   cap#6
+[Assembly          ] assembled Pen#5 -> OK
+[Final QC          ] pass   Pen#5
+[Packaging         ] packaged Pen#5
+
+=== Production report ===
+Make barrel        processed=6    rejected=0
+Make tip           processed=7    rejected=0
+Make cartridge     processed=5    rejected=0
+Make cap           processed=6    rejected=0
+QC barrel          processed=6    rejected=1
+QC tip             processed=7    rejected=2
+QC cartridge       processed=5    rejected=0
+QC cap             processed=6    rejected=1
+Assembly           processed=5    rejected=0
+Final QC           processed=5    rejected=0
+Packaging          processed=5    rejected=0
+
+Shipped pens: 5
+Ratio prod 42 0.05 4.8
+
+=== Starting production: target = 5 pens ===
+
+[Make barrel       ] produced barrel#1 -> OK
+[QC barrel         ] pass   barrel#1
+[Make tip          ] produced tip#1 -> OK
+[QC tip            ] pass   tip#1
+[Make cartridge    ] produced cartridge#1 -> OK
+[QC cartridge      ] pass   cartridge#1
+[Make cap          ] produced cap#1 -> OK
+[QC cap            ] pass   cap#1
+[Assembly          ] assembled Pen#1 -> OK
+[Final QC          ] pass   Pen#1
+[Packaging         ] packaged Pen#1
+[Make barrel       ] produced barrel#2 -> OK
+[QC barrel         ] pass   barrel#2
+[Make tip          ] produced tip#2 -> OK
+[QC tip            ] pass   tip#2
+[Make cartridge    ] produced cartridge#2 -> OK
+[QC cartridge      ] pass   cartridge#2
+[Make cap          ] produced cap#2 -> OK
+[QC cap            ] pass   cap#2
+[Assembly          ] assembled Pen#2 -> OK
+[Final QC          ] pass   Pen#2
+[Packaging         ] packaged Pen#2
+[Make barrel       ] produced barrel#3 -> OK
+[QC barrel         ] pass   barrel#3
+[Make tip          ] produced tip#3 -> OK
+[QC tip            ] pass   tip#3
+[Make cartridge    ] produced cartridge#3 -> OK
+[QC cartridge      ] pass   cartridge#3
+[Make cap          ] produced cap#3 -> DEFECTIVE
+[QC cap            ] REJECT cap#3
+[Make cap          ] produced cap#4 -> OK
+[QC cap            ] pass   cap#4
+[Assembly          ] assembled Pen#3 -> OK
+[Final QC          ] pass   Pen#3
+[Packaging         ] packaged Pen#3
+[Make barrel       ] produced barrel#4 -> OK
+[QC barrel         ] pass   barrel#4
+[Make tip          ] produced tip#4 -> OK
+[QC tip            ] pass   tip#4
+[Make cartridge    ] produced cartridge#4 -> OK
+[QC cartridge      ] pass   cartridge#4
+[Make cap          ] produced cap#5 -> DEFECTIVE
+[QC cap            ] REJECT cap#5
+[Make cap          ] produced cap#6 -> DEFECTIVE
+[QC cap            ] REJECT cap#6
+[Make cap          ] produced cap#7 -> OK
+[QC cap            ] pass   cap#7
+[Assembly          ] assembled Pen#4 -> OK
+[Final QC          ] pass   Pen#4
+[Packaging         ] packaged Pen#4
+[Make barrel       ] produced barrel#5 -> OK
+[QC barrel         ] pass   barrel#5
+[Make tip          ] produced tip#5 -> OK
+[QC tip            ] pass   tip#5
+[Make cartridge    ] produced cartridge#5 -> OK
+[QC cartridge      ] pass   cartridge#5
+[Make cap          ] produced cap#8 -> DEFECTIVE
+[QC cap            ] REJECT cap#8
+[Make cap          ] produced cap#9 -> OK
+[QC cap            ] pass   cap#9
+[Assembly          ] assembled Pen#5 -> OK
+[Final QC          ] pass   Pen#5
+[Packaging         ] packaged Pen#5
+
+=== Production report ===
+Make barrel        processed=5    rejected=0
+Make tip           processed=5    rejected=0
+Make cartridge     processed=5    rejected=0
+Make cap           processed=9    rejected=0
+QC barrel          processed=5    rejected=0
+QC tip             processed=5    rejected=0
+QC cartridge       processed=5    rejected=0
+QC cap             processed=9    rejected=4
+Assembly           processed=5    rejected=0
+Final QC           processed=5    rejected=0
+Packaging          processed=5    rejected=0
+
+Shipped pens: 5
+Ratio prod 1 0.05 4.8
+
+=== Starting production: target = 5 pens ===
+
+[Make barrel       ] produced barrel#1 -> OK
+[QC barrel         ] pass   barrel#1
+[Make tip          ] produced tip#1 -> DEFECTIVE
+[QC tip            ] REJECT tip#1
+[Make tip          ] produced tip#2 -> OK
+[QC tip            ] pass   tip#2
+[Make cartridge    ] produced cartridge#1 -> OK
+[QC cartridge      ] pass   cartridge#1
+[Make cap          ] produced cap#1 -> OK
+[QC cap            ] pass   cap#1
+[Make spring       ] produced spring#1 -> OK
+[QC spring         ] pass   spring#1
+[Assembly          ] assembled Pen#1 -> OK
+[Final QC          ] pass   Pen#1
+[Packaging         ] packaged Pen#1
+[Make barrel       ] produced barrel#2 -> OK
+[QC barrel         ] pass   barrel#2
+[Make tip          ] produced tip#3 -> OK
+[QC tip            ] pass   tip#3
+[Make cartridge    ] produced cartridge#2 -> DEFECTIVE
+[QC cartridge      ] REJECT cartridge#2
+[Make cartridge    ] produced cartridge#3 -> OK
+[QC cartridge      ] pass   cartridge#3
+[Make cap          ] produced cap#2 -> OK
+[QC cap            ] pass   cap#2
+[Make spring       ] produced spring#2 -> DEFECTIVE
+[QC spring         ] REJECT spring#2
+[Make spring       ] produced spring#3 -> OK
+[QC spring         ] pass   spring#3
+[Assembly          ] assembled Pen#2 -> OK
+[Final QC          ] pass   Pen#2
+[Packaging         ] packaged Pen#2
+[Make barrel       ] produced barrel#3 -> OK
+[QC barrel         ] pass   barrel#3
+[Make tip          ] produced tip#4 -> OK
+[QC tip            ] pass   tip#4
+[Make cartridge    ] produced cartridge#4 -> OK
+[QC cartridge      ] pass   cartridge#4
+[Make cap          ] produced cap#3 -> OK
+[QC cap            ] pass   cap#3
+[Make spring       ] produced spring#4 -> DEFECTIVE
+[QC spring         ] REJECT spring#4
+[Make spring       ] produced spring#5 -> OK
+[QC spring         ] pass   spring#5
+[Assembly          ] assembled Pen#3 -> OK
+[Final QC          ] pass   Pen#3
+[Packaging         ] packaged Pen#3
+[Make barrel       ] produced barrel#4 -> OK
+[QC barrel         ] pass   barrel#4
+[Make tip          ] produced tip#5 -> OK
+[QC tip            ] pass   tip#5
+[Make cartridge    ] produced cartridge#5 -> OK
+[QC cartridge      ] pass   cartridge#5
+[Make cap          ] produced cap#4 -> OK
+[QC cap            ] pass   cap#4
+[Make spring       ] produced spring#6 -> OK
+[QC spring         ] pass   spring#6
+[Assembly          ] assembled Pen#4 -> OK
+[Final QC          ] pass   Pen#4
+[Packaging         ] packaged Pen#4
+[Make barrel       ] produced barrel#5 -> OK
+[QC barrel         ] pass   barrel#5
+[Make tip          ] produced tip#6 -> OK
+[QC tip            ] pass   tip#6
+[Make cartridge    ] produced cartridge#6 -> OK
+[QC cartridge      ] pass   cartridge#6
+[Make cap          ] produced cap#5 -> OK
+[QC cap            ] pass   cap#5
+[Make spring       ] produced spring#7 -> OK
+[QC spring         ] pass   spring#7
+[Assembly          ] assembled Pen#5 -> OK
+[Final QC          ] pass   Pen#5
+[Packaging         ] packaged Pen#5
+
+=== Production report ===
+Make barrel        processed=5    rejected=0
+Make tip           processed=6    rejected=0
+Make cartridge     processed=6    rejected=0
+Make cap           processed=5    rejected=0
+Make spring        processed=7    rejected=0
+QC barrel          processed=5    rejected=0
+QC tip             processed=6    rejected=1
+QC cartridge       processed=6    rejected=1
+QC cap             processed=5    rejected=0
+QC spring          processed=7    rejected=2
+Assembly           processed=5    rejected=0
+Final QC           processed=5    rejected=0
+Packaging          processed=5    rejected=0
+
+Shipped pens: 5
+Ratio spring 42 0.05 5.8
+
+=== Starting production: target = 5 pens ===
+
+[Make barrel       ] produced barrel#1 -> OK
+[QC barrel         ] pass   barrel#1
+[Make tip          ] produced tip#1 -> DEFECTIVE
+[QC tip            ] REJECT tip#1
+[Make tip          ] produced tip#2 -> DEFECTIVE
+[QC tip            ] REJECT tip#2
+[Make tip          ] produced tip#3 -> DEFECTIVE
+[QC tip            ] REJECT tip#3
+[Make tip          ] produced tip#4 -> OK
+[QC tip            ] pass   tip#4
+[Make cartridge    ] produced cartridge#1 -> OK
+[QC cartridge      ] pass   cartridge#1
+[Make cap          ] produced cap#1 -> OK
+[QC cap            ] pass   cap#1
+[Assembly          ] assembled Pen#1 -> OK
+[Final QC          ] pass   Pen#1
+[Packaging         ] packaged Pen#1
+[Make barrel       ] produced barrel#2 -> OK
+[QC barrel         ] pass   barrel#2
+[Make tip          ] produced tip#5 -> DEFECTIVE
+[QC tip            ] REJECT tip#5
+[Make tip          ] produced tip#6 -> DEFECTIVE
+[QC tip            ] REJECT tip#6
+[Make tip          ] produced tip#7 -> OK
+[QC tip            ] pass   tip#7
+[Make cartridge    ] produced cartridge#2 -> DEFECTIVE
+[QC cartridge      ] REJECT cartridge#2
+[Make cartridge    ] produced cartridge#3 -> DEFECTIVE
+[QC cartridge      ] REJECT cartridge#3
+[Make cartridge    ] produced cartridge#4 -> OK
+[QC cartridge      ] pass   cartridge#4
+[Make cap          ] produced cap#2 -> OK
+[QC cap            ] pass   cap#2
+[Assembly          ] assembled Pen#2 -> OK
+[Final QC          ] pass   Pen#2
+[Packaging         ] packaged Pen#2
+[Make barrel       ] produced barrel#3 -> OK
+[QC barrel         ] pass   barrel#3
+[Make tip          ] produced tip#8 -> OK
+[QC tip            ] pass   tip#8
+[Make cartridge    ] produced cartridge#5 -> DEFECTIVE
+[QC cartridge      ] REJECT cartridge#5
+[Make cartridge    ] produced cartridge#6 -> OK
+[QC cartridge      ] pass   cartridge#6
+[Make cap          ] produced cap#3 -> OK
+[QC cap            ] pass   cap#3
+[Assembly          ] assembled Pen#3 -> OK
+[Final QC          ] pass   Pen#3
+[Packaging         ] packaged Pen#3
+[Make barrel       ] produced barrel#4 -> DEFECTIVE
+[QC barrel         ] REJECT barrel#4
+[Make barrel       ] produced barrel#5 -> OK
+[QC barrel         ] pass   barrel#5
+[Make tip          ] produced tip#9 -> DEFECTIVE
+[QC tip            ] REJECT tip#9
+[Make tip          ] produced tip#10 -> DEFECTIVE
+[QC tip            ] REJECT tip#10
+[Make tip          ] produced tip#11 -> DEFECTIVE
+[QC tip            ] REJECT tip#11
+[Make tip          ] produced tip#12 -> OK
+[QC tip            ] pass   tip#12
+[Make cartridge    ] produced cartridge#7 -> OK
+[QC cartridge      ] pass   cartridge#7
+[Make cap          ] produced cap#4 -> OK
+[QC cap            ] pass   cap#4
+[Assembly          ] assembled Pen#4 -> OK
+[Final QC          ] pass   Pen#4
+[Packaging         ] packaged Pen#4
+[Make barrel       ] produced barrel#6 -> OK
+[QC barrel         ] pass   barrel#6
+[Make tip          ] produced tip#13 -> OK
+[QC tip            ] pass   tip#13
+[Make cartridge    ] produced cartridge#8 -> DEFECTIVE
+[QC cartridge      ] REJECT cartridge#8
+[Make cartridge    ] produced cartridge#9 -> OK
+[QC cartridge      ] pass   cartridge#9
+[Make cap          ] produced cap#5 -> OK
+[QC cap            ] pass   cap#5
+[Assembly          ] assembled Pen#5 -> OK
+[Final QC          ] pass   Pen#5
+[Packaging         ] packaged Pen#5
+
+=== Production report ===
+Make barrel        processed=6    rejected=0
+Make tip           processed=13   rejected=0
+Make cartridge     processed=9    rejected=0
+Make cap           processed=5    rejected=0
+QC barrel          processed=6    rejected=1
+QC tip             processed=13   rejected=8
+QC cartridge       processed=9    rejected=4
+QC cap             processed=5    rejected=0
+Assembly           processed=5    rejected=0
+Final QC           processed=5    rejected=0
+Packaging          processed=5    rejected=0
+
+Shipped pens: 5
+Ratio prod 42 0.4 6.6

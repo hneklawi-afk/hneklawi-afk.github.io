@@ -2,7 +2,26 @@
 
 [Portfolio](https://hneklawi-afk.github.io/) · [Space Battle](space-battle/README.txt)
 
-Site structure and production line adapted from [the reference portfolio](https://github.com/MoAmine-ui/MoAmine-ui.github.io). Run python3 build_site.py to regenerate all nine pages.
+Site structure and production line adapted from [the reference portfolio](https://github.com/MoAmine-ui/MoAmine-ui.github.io). Run python3 build_site.py to regenerate all eleven pages.
+
+## Quick start on macOS and Linux
+
+From the unzipped project folder use Python 3.12. Bind the server to the default loopback address. Run these once in a new project directory with Docker Engine and Compose installed.
+
+    python3 -m unittest -v
+    python3 setup_env.py
+    docker compose config --quiet
+    docker compose up -d --wait
+    docker compose ps
+    python3 server.py
+
+Open http://127.0.0.1:8765 and press Start. In another terminal run python3 verify_live.py. Grafana runs at http://127.0.0.1:3000/d/headset-line with the admin password generated in .env. To try the second dashboard run python3 labs/compare.py. It writes five minutes of generated history to the practice measurement. Stop Python with Ctrl+C, then run docker compose down. Never commit .env or publish the local ports.
+
+For the game install pygame==2.6.1 and run python3 space-battle/main.py. The optional argument fast, blue or 2026 selects a variation. Run python3 check_game.py for the headless checks.
+
+## Reproducing the labs
+
+Run python3 labs/fundamentals.py and python3 labs/stations.py. To reproduce the pen trials, clone https://github.com/AdvancedProgrammingSRH/BallPenProductionLine separately, check out 8e8f3ca and run labs/pen_lab.py by absolute path from that checkout. It writes spring.py and faster.py. Install pytest, matplotlib and pillow in a virtual environment. Run python3 -m pytest with the same lab path and run python3 faster.py to render the modified demo. The Git exercises are on duel-original, duel-fast, duel-blue, duel-2026, pen-base, pen-gold, pen-quality, pen-merged, recipes and vegan. Fetch them with git fetch origin and inspect git log --graph --all --oneline.
 
 ## Run the Python line on Windows
 
@@ -37,13 +56,13 @@ Start the HMI and wait for Writing / HTTP 204. Open http://127.0.0.1:3000/d/head
 
     python verify_live.py
 
-This queries the last two minutes directly for all eleven fields, fetches the provisioned dashboard and sends each panel query through Grafana. Expect six nonempty query results. Inspect the chart labels and values visually too. Trigger a fault for five seconds, clear and restart. Confirm a downtime interval, a flat packed count during the fault and a falling temperature. Save a genuine dashboard screenshot before claiming verification.
+This queries the last two minutes directly for all twelve fields, fetches the provisioned dashboard and sends each panel query through Grafana. Expect seven nonempty query results. Inspect the chart labels and values visually too. Trigger a fault for five seconds, clear and restart. Confirm a downtime interval, a flat packed count during the fault and a falling temperature. Save a genuine dashboard screenshot before claiming verification.
 
-If a health check fails, use docker compose logs --tail 60 influxdb grafana locally. Check ports 8086 and 3000, volume credentials and Docker file sharing. Use docker compose down to stop while retaining volumes. Do not remove volumes unless you intend to erase history. The course image versions are pinned for local compatibility. No live Docker result has been recorded here.
+If a health check fails, use docker compose logs --tail 60 influxdb grafana locally. Check ports 8086 and 3000, volume credentials and Docker file sharing. Use docker compose down to stop while retaining volumes. Do not remove volumes unless you intend to erase history. The course image versions are pinned for local compatibility. Both containers passed an Ubuntu ARM64 test. See evidence/docker.txt.
 
 ## How to read the model
 
-line.py owns the line. A tick represents one second. Four ComponentMaker instances draw independent Bernoulli outcomes from a seeded generator in fixed order. A full buffer suppresses its maker. Each FIFO feeds one complete kit. A final defect represents a process failure after kitting, including simulated loss of a part. Packaging rechecks the kit. Temperature approaches 64 °C while running or 22 °C otherwise by 8% of the difference per tick.
+line.py owns the line. A tick represents one second. Four ComponentMaker instances draw independent Bernoulli outcomes from a seeded generator in fixed order. A full buffer suppresses its maker. Each FIFO feeds one complete kit. A final defect represents a process failure after kitting, including a simulated microphone or pairing failure. Packaging rechecks the kit. Temperature approaches 64 °C while running or 22 °C otherwise by 8% of the difference per tick.
 
 Planned seconds run from first Start through target completion, including stops and faults. Availability = running / planned. Performance = assembled / running at one ideal assembly per second. Quality = packed / assembled. A zero denominator displays zero. OEE is their product. Performance includes component starvation. Dashboard state distribution counts samples at a nominal 1 Hz, so missing samples bias time estimates. Counters reset per batch. The Python clock runs independently of browser polling. A bounded worker queue can drop samples during outages. Batch trace is memory-only until exported.
 

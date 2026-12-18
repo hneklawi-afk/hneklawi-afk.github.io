@@ -1,0 +1,120 @@
+{
+  "title": "Practice \u2022 two simulated lines",
+  "uid": "practice-ab",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Line A",
+      "type": "state-timeline",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "factory"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"practice\" and r.line == \"A\" and contains(value: r._field, set: [\"state\"]))",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "factory"
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "Productive": {
+                  "text": "Productive",
+                  "color": "green",
+                  "index": 0
+                },
+                "Standby": {
+                  "text": "Standby",
+                  "color": "yellow",
+                  "index": 1
+                },
+                "Unscheduled Downtime": {
+                  "text": "Unscheduled Downtime",
+                  "color": "red",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 2,
+      "title": "Line B",
+      "type": "state-timeline",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "factory"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"practice\" and r.line == \"B\" and contains(value: r._field, set: [\"state\"]))",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "factory"
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "Productive": {
+                  "text": "Productive",
+                  "color": "green",
+                  "index": 0
+                },
+                "Standby": {
+                  "text": "Standby",
+                  "color": "yellow",
+                  "index": 1
+                },
+                "Unscheduled Downtime": {
+                  "text": "Unscheduled Downtime",
+                  "color": "red",
+                  "index": 2
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {}
+    }
+  ]
+}

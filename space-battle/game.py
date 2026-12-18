@@ -8,6 +8,7 @@ from healthbar import HealthBar
 class Game:
     def __init__(self, window, assets, mode="original"):
         self.mode = mode
+        self.best = [0, 0]
         self.window = window
         self.assets = assets
         self.running = True
@@ -104,6 +105,11 @@ class Game:
 
         if winner:
 
+            for index, pilot in enumerate((self.yellow, self.red)):
+                self.best[index] = max(self.best[index], pilot.health)
+            score = self.assets.health_font.render(
+                f"Best remaining HP   Yellow {self.best[0]}   Red {self.best[1]}", True, WHITE)
+            self.window.blit(score, score.get_rect(center=(WIDTH // 2, HEIGHT // 2 + 92)))
             winner_text = self.assets.winner_font.render(
                 winner,
                 True,

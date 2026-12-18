@@ -7,7 +7,7 @@ for(const k of [...kinds,'Assembly']){
  $('settings').insertAdjacentHTML('beforeend',`<label>${k} defect % <input type="number" min="0" max="100" value="${k==='Assembly'?8:9}" id="${k}"></label>`)
 }
 $('mode').textContent=local?'L01 / Python • local HMI':'L01 / Browser demo • JavaScript simulation'
-$('trace').hidden=!local
+if(!local){$('trace').href='evidence/trace.json';$('trace').textContent='Download recorded Python trace'}
 let s,seed,config,idle
 function reset(c){
  config=c;seed=c.seed;idle=0

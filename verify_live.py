@@ -1,4 +1,4 @@
-"""Read back recent samples directly and through all six Grafana queries."""
+"""Read back recent samples directly and through all seven Grafana queries."""
 import time, base64, json
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
@@ -21,8 +21,8 @@ if __name__ == '__main__':
     auth = 'Basic '+base64.b64encode(('admin:'+env['GRAFANA_PASSWORD']).encode()).decode()
     api = 'http://127.0.0.1:3000/api/'
     dash = json.loads(request(api+'dashboards/uid/headset-line',auth))['dashboard']
-    if len(dash['panels'])!=6:
-        raise RuntimeError('Expected six panels')
+    if len(dash['panels'])!=7:
+        raise RuntimeError('Expected seven panels')
     for panel in dash['panels']:
         now = int(time.time()*1000)
         data = {'from':str(now-120000),'to':str(now),'queries':panel['targets']}

@@ -77,7 +77,7 @@ class Tests(unittest.TestCase):
         files = [Path('compose.yaml'),*Path('monitoring').rglob('*.yaml'),Path('monitoring/headset.json')]
         db,_,_,dash = [json.loads(p.read_text()) for p in files]
         self.assertEqual(set(db['services']),{'grafana','influxdb'})
-        self.assertEqual(len(dash['panels']),6)
+        self.assertEqual(len(dash['panels']),7)
         for field in TelemetryWriter.fields:
             self.assertIn('"'+field+'"',' '.join(p['targets'][0]['query'] for p in dash['panels']))
 

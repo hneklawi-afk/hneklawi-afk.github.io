@@ -1,6 +1,7 @@
 const el=id=>document.getElementById(id);
 const c=el('arena').getContext('2d'), mode={selectedIndex:Number(document.body.dataset.version)}, button=el('start');
 const keys=new Set(), colors=['#ffdc45','#ff626a'], names=['Yellow','Red'];
+const best=[0,0];
 let ships, state='loading', last=0, elapsed=0;
 const sprites=names.map(name=>{
   const img=new Image();
@@ -12,10 +13,11 @@ function reset(){
   setState('ready');
 }
 function setState(next){
+  if(next==='won')ships.forEach((s,i)=>best[i]=Math.max(best[i],s.hp));
   state=next;
   keys.clear();
   button.textContent={ready:'Start match',playing:'Pause',paused:'Resume',won:'Play again'}[state];
-  el('status').textContent=state==='won'?winner()+' Press R to restart.':
+  el('status').textContent=state==='won'?winner()+' Session best remaining HP • Yellow '+best[0]+' / Red '+best[1]+'. Press R to restart.':
     state==='paused'?'Paused. Press Esc to resume.':'Use a keyboard to play. Esc pauses the match.';
   last=performance.now(); elapsed=0;
   draw();

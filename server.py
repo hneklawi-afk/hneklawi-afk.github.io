@@ -20,7 +20,7 @@ samples = queue.Queue(30)
 status = 'Off • no token' if not env.get('INFLUX_TOKEN') else 'Connecting'
 
 class TelemetryWriter:
-    fields = 'temperature state components rejected assembled scrap finished availability performance quality oee'.split()
+    fields = 'temperature state components rejected assembled scrap finished availability performance quality oee wip'.split()
     def write(self, snapshot, stamp):
         query = urlencode(dict(org=env['INFLUX_ORG'],bucket=env['INFLUX_BUCKET'],precision='ns'))
         fields = ','.join(k+'='+json.dumps(snapshot[k]) for k in self.fields)
@@ -59,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path.split('?')[0] in ('/','/index.html','/app.js','/style.css','/game.html','/game1.html','/game2.html','/game3.html','/line.html','/homework.html','/docs.html','/versions.html','/battle.js','/Space-Battle.zip','/headset.svg','/space-battle/assets/spaceship_red.png','/space-battle/assets/spaceship_yellow.png','/site.css','/factory.js'):
+        if self.path.split('?')[0] in ('/','/profile.html','/labs.html','/loss.js','/index.html','/app.js','/style.css','/game.html','/game1.html','/game2.html','/game3.html','/line.html','/homework.html','/docs.html','/versions.html','/battle.js','/Space-Battle.zip','/headset.svg','/space-battle/assets/spaceship_red.png','/space-battle/assets/spaceship_yellow.png','/site.css','/factory.js'):
             name = self.path.split('?')[0][1:] or 'line.html'
             kind = {'html':'text/html','js':'text/javascript','css':'text/css','zip':'application/zip','png':'image/png','svg':'image/svg+xml'}[name.split('.')[-1]]
             return self.send((ROOT/name).read_bytes(),kind)

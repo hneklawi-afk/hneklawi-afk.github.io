@@ -1,0 +1,8 @@
+InfluxDB returned all fields
+Grafana OK Drive temperature
+Grafana OK Machine state
+Grafana OK Packed this batch
+Grafana OK Production and rejects
+Grafana OK OEE and factors
+Grafana OK Seconds by state
+Grafana OK Buffered components • WIP

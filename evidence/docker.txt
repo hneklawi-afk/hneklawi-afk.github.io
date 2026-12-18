@@ -1,0 +1,11 @@
+NAME                   IMAGE                    COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+headphone-grafana-1    grafana/grafana:11.0.0   "/run.sh"                grafana    6 seconds ago        Up 5 seconds (healthy)        127.0.0.1:3000->3000/tcp
+headphone-influxdb-1   influxdb:2.10.3          "/entrypoint.sh infl…"   influxdb   About a minute ago   Up About a minute (healthy)   127.0.0.1:8086->8086/tcp
+InfluxDB returned all fields
+Grafana OK Drive temperature
+Grafana OK Machine state
+Grafana OK Packed this batch
+Grafana OK Production and rejects
+Grafana OK OEE and factors
+Grafana OK Seconds by state
+Grafana OK Buffered components • WIP

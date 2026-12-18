@@ -219,7 +219,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"headset\" and contains(value: r._field, set: [\"state\"])) |> group(columns: [\"_value\"]) |> rename(columns: {_value: \"state\"}) |> count(column: \"_time\") |> rename(columns: {_time: \"_value\"})",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"headset\" and contains(value: r._field, set: [\"state\"])) |> duplicate(column:\"_value\", as:\"state\") |> group(columns:[\"state\"]) |> count(column:\"_value\") |> map(fn:(r) => ({_time:v.timeRangeStop, state:r.state, _value:r._value}))",
           "datasource": {
             "type": "influxdb",
             "uid": "factory"
@@ -246,8 +246,51 @@
           ],
           "fields": "",
           "values": false
+        },
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "showLegend": true,
+          "values": [
+            "value",
+            "percent"
+          ]
         }
       }
+    },
+    {
+      "id": 7,
+      "title": "Buffered components \u2022 WIP",
+      "type": "timeseries",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "factory"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: v.defaultBucket) |> range(start: v.timeRangeStart, stop: v.timeRangeStop) |> filter(fn: (r) => r._measurement == \"headset\" and contains(value: r._field, set: [\"wip\"]))",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "factory"
+          }
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "max": 20
+        },
+        "overrides": []
+      },
+      "options": {}
     }
   ]
 }

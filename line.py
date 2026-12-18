@@ -139,5 +139,6 @@ class ProductionLine:
                     temperature=round(self.temp,1),components=len(self.parts),rejected=self.bad,
                     assembled=n,scrap=self.scrap,finished=len(self.shipped),availability=a,
                     performance=p,quality=q,oee=a*p*q,planned=self.planned,run=self.run,
+                    wip=sum(len(m.buffer) for m in self.makers.values()),
                     levels={k:len(m.buffer) for k,m in self.makers.items()},
                     capacity=self.capacity,events=list(self.events))

@@ -1,0 +1,2 @@
+Line A {'Productive': 254, 'Standby': 34, 'Unscheduled Downtime': 12} productive % 84.66666666666667
+Line B {'Productive': 145, 'Scheduled Downtime': 10, 'Standby': 60, 'Unscheduled Downtime': 85} productive % 48.333333333333336
