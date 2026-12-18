@@ -10,7 +10,7 @@ def main():
     pygame.init()
 
     window = pygame.display.set_mode((WIDTH, HEIGHT))
-    mode = sys.argv[1] if len(sys.argv) > 1 else "original"
+    mode = sys.argv[1] if len(sys.argv) > 1 else "2026"
     title = "Space Battle 2026" if mode == "2026" else "Space Battle"
     pygame.display.set_caption(title + " - Abdelhakem ElNeklawi")
 
